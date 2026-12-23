@@ -84,5 +84,12 @@ const agenda = (() => {
     sair();
   }
   watch();
-  return {login,dados,logout,sair};
+  async function aviso(op,sub=null){
+ const s=await (navigator.locks?navigator.locks.request(chave,renew):renew())
+ if(!s){sair();throw Error('Login')}
+ const r=await post('/rest/v1/rpc/agenda_notificar',{op,sub},s.access)
+ if(!r.ok)throw Error('Falha ao atualizar notificações')
+ return r.json()
+ }
+ return {login,dados,logout,sair,aviso};
 })();
