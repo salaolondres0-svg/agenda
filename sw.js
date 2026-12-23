@@ -1,0 +1,1 @@
+self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>new Response('<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><h2>Sem conexão</h2><p>Conecte-se à internet para consultar os horários atualizados.</p><a href="./">Tentar novamente</a>',{headers:{'Content-Type':'text/html'}})))})
