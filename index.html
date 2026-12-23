@@ -15,11 +15,11 @@ dialog{max-width:min(420px,92vw);border:0;border-radius:18px;padding:24px;color:
 <div class="workspace"><section class="panel"><div class="panel-header"><h2>Calendário</h2><div class="switch"><button data-view="month" class="active">Mês</button><button data-view="week">Semana</button><button data-view="list">Lista</button></div></div><div class="calendar-tools"><button class="icon-btn" id="prev" aria-label="Anterior" data-icon="left"></button><button class="icon-btn" id="next" aria-label="Próximo" data-icon="right"></button><button class="btn secondary" id="today" style="padding:6px 10px">Hoje</button><span class="month-title" id="monthTitle"></span><select class="filter" id="filter" aria-label="Filtrar congregação"></select></div><div id="calendarContent"></div><div class="legend"><span><i style="background:var(--blue)"></i>Reuniões</span><span><i style="background:var(--green)"></i>Limpeza</span><span><i style="background:var(--gold)"></i>Manutenção</span><span><i style="background:var(--purple)"></i>Outras</span></div></section><aside class="panel day-panel"><div class="panel-header"><p id="dayWeek"></p><h2 id="dayTitle"></h2><p id="dayCount"></p></div><div class="day-body" id="dayBody"></div><div class="day-footer"><button class="btn primary full" id="newDay"><i data-icon="plus"></i> Reservar horário</button></div></aside></div></div>
 <div id="reservasPage" class="hidden panel"><div class="panel-header"><h2 id="resCount" aria-live="polite">Reservas</h2><button type="button" id="clearRes">Limpar filtros</button><div class="resFilters"><label>Atividade<select class="filter" id="activityFilter"><option value="">Todas as atividades</option><option value="except">Sem reuniões congregacionais</option></select></label><label>Congregação<select class="filter" id="resCong"></select></label><label>Status<select id="statusFilter" class="filter"><option value="">Todos</option><option>Confirmado</option><option>Pendente</option></select></label></div></div><div id="reservasList"></div></div>
 <div id="congsPage" class="hidden panel"><div class="panel-header"><h2>Congregações cadastradas</h2><button class="btn secondary" id="addCong">Adicionar</button></div><div id="congsList" class="cong-list"></div></div>
-<p class="demo"><i data-icon="info"></i> <span id="sync">Conectando…</span></p><button class="btn secondary" style="margin-top:12px" id="install">Instalar no celular</button> <button class="btn secondary" id="exit">Sair</button><dialog id="how"><h2>Adicionar à tela inicial</h2><p><b>Android</b> · Abra no Chrome, toque em ⋮ e em Adicionar à tela inicial. Se aparecer, escolha Instalar.</p><p><b>iPhone</b> · No Safari, toque em Compartilhar e em Adicionar à Tela de Início. Ative Abrir como App, se disponível, e toque em Adicionar.</p><form method="dialog"><button class="btn primary">Entendi</button></form></dialog><p></p></main></div>
+<p class="demo"><i data-icon="info"></i> <span id="sync">Conectando…</span></p><button class="btn secondary" style="margin-top:12px" id="install">Instalar no celular</button> <button class="btn secondary" id="exit">Sair</button><section style="margin:16px 0 22px;padding:16px;border:1px solid var(--line);background:white;border-radius:12px"><h3>Avisos de reservas</h3><p style="font-size:14px;line-height:1.5;margin:8px 0 12px">Novas reservas, alterações e cancelamentos, com lembrete 24 horas antes e resumo às 7h. Reuniões congregacionais ficam de fora.</p><button class="btn primary" style="max-width:100%" type="button" id="alertToggle" disabled>Ativar notificações</button><p id="alertStatus" role="status" style="font-size:13px;color:var(--muted);margin-top:9px">Verificando este aparelho…</p></section><dialog id="how"><h2>Adicionar à tela inicial</h2><p><b>Android</b> · Abra no Chrome, toque em ⋮ e em Adicionar à tela inicial. Se aparecer, escolha Instalar.</p><p><b>iPhone</b> · No Safari, toque em Compartilhar e em Adicionar à Tela de Início. Ative Abrir como App, se disponível, e toque em Adicionar.</p><form method="dialog"><button class="btn primary">Entendi</button></form></dialog><p></p></main></div>
 <nav class="mobile-nav"><button data-page="agenda" class="active"><i data-icon="calendar"></i>Agenda</button><button data-page="reservas"><i data-icon="list"></i>Reservas</button><button data-page="congs"><i data-icon="users"></i>Congregações</button></nav>
 <div class="modal-back" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Novo agendamento</h2><button class="close" id="closeModal" aria-label="Fechar" data-icon="x"></button></div><form class="form" id="eventForm"><label>Atividade<select id="type" required><option>Reunião congregacional</option><option>Limpeza do salão</option><option>Manutenção</option><option>Reunião de anciãos</option><option>Serviço de campo</option><option>Outra atividade</option></select></label><label>Congregação<select id="cong" required></select></label><label>Data<input type="date" id="date" required></label><div class="form-row"><label>Início<input type="time" id="start" required></label><label><span id="endLabel">Término</span><input type="time" id="end" required></label></div><label>Responsável (opcional)<input type="text" id="person" maxlength="80" placeholder="Nome do responsável"></label><label>Status<select id="status"><option>Confirmado</option><option>Pendente</option></select></label><label id="repeatLabel">Repetição<select id="repeat"><option value="1">Não repetir</option><option value="4">Semanalmente · 4 ocorrências</option><option value="12">Semanalmente · 12 ocorrências</option></select></label><label>Observações<textarea id="notes" rows="2" maxlength="250" placeholder="Informação adicional (opcional)"></textarea></label><p class="err" id="error" role="alert"></p><div class="modal-actions"><button type="button" class="btn danger hidden" id="removeEvent">Excluir</button><button type="button" class="btn secondary" id="cancelModal">Cancelar</button><button class="btn primary" type="submit">Salvar reserva</button></div></form></div></div>
 <div class="modal-back" id="congModal" role="dialog" aria-modal="true" aria-label="Adicionar congregação"><div class="modal"><div class="modal-head"><h2>Nova congregação</h2><button class="close" id="closeCong" aria-label="Fechar" data-icon="x"></button></div><form class="form" id="congForm"><label>Nome da congregação<input id="congName" required maxlength="80" placeholder="Ex.: Crioulo Haitiano"></label><p id="congError" class="err" role="alert"></p><div class="modal-actions"><button class="btn primary" type="submit">Cadastrar congregação</button></div></form></div></div><div class="toast" id="toast" role="status"></div>
-<script src="./conexao.js"></script><script>
+<script src="./conexao.js?v=push1"></script><script>
 const icons={calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h2M14 15h2"/>',list:'<path d="M9 6h12M9 12h12M9 18h12M3 6h.1M3 12h.1M3 18h.1"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 4a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/>',plus:'<path d="M12 5v14M5 12h14"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/>'};const icon=(k)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>';document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])),dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),parse=s=>new Date(s+'T12:00:00'),add=(d,n)=>{let t=new Date(d);t.setDate(t.getDate()+n);return t},format=(d,opts)=>d.toLocaleDateString('pt-BR',opts),uid=()=>crypto.randomUUID?.()??Date.now().toString()+Math.random();
 let now=new Date(),selected=dateKey(now),cursor=new Date(now.getFullYear(),now.getMonth(),1),view='month',page='agenda',editing=null;
@@ -109,4 +109,46 @@ function changePage(p){page=p;['agenda','reservas','congs'].forEach(x=>$(x+'Page
 $('addCong').onclick=()=>{if(!admin||busy)return;$('congName').value='';$('congError').classList.remove('show');$('congModal').classList.add('open');$('congName').focus()};$('closeCong').onclick=()=>$('congModal').classList.remove('open');$('congModal').onclick=e=>{if(e.target===$('congModal'))$('congModal').classList.remove('open')};$('congForm').onsubmit=async e=>{e.preventDefault();if(!admin)return;const name=$('congName').value.trim();if(!name||congs.some(c=>c.toLowerCase()===name.toLowerCase())){$('congError').textContent='Informe um nome ainda não cadastrado.';$('congError').classList.add('show');return}if(rev<0||!await save(events,[...congs,name]))return;updateFilters();$('congModal').classList.remove('open');render();notify('Congregação cadastrada!')};
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 updateFilters();render();refresh();
+async function iniciarAvisos(){
+ const button=$('alertToggle'),info=$('alertStatus')
+ if(!('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window)){
+ info.textContent='Para receber avisos, abra no Chrome no Android ou adicione o app à Tela de Início pelo Safari no iPhone.';button.hidden=true;return
+ }
+ let reg,key,active=false
+ function show(enabled){
+ active=enabled
+ button.disabled=false
+ button.textContent=enabled?'Desativar notificações':'Ativar notificações'
+ info.textContent=enabled?'Avisos ativos neste aparelho, mesmo depois de sair.':'Ative os avisos neste aparelho.'
+ if(Notification.permission==='denied')info.textContent='Permita as notificações nas configurações do navegador.'
+ }
+ try{
+ reg=await navigator.serviceWorker.ready
+ const config=await agenda.aviso('key')
+ if(!config.key)throw Error()
+ key=Uint8Array.from(atob(config.key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
+ const sub=await reg.pushManager.getSubscription()
+ show(!!sub&&await agenda.aviso('check',sub.toJSON()))
+ }catch{info.textContent='Não foi possível verificar os avisos. Recarregue a página.';return}
+ button.onclick=async()=>{
+ button.disabled=true
+ try{
+ if(active){
+ const sub=await reg.pushManager.getSubscription()
+ if(sub){await agenda.aviso('remove',sub.toJSON());await sub.unsubscribe()}
+ show(false)
+ }else{
+ const perm=await Notification.requestPermission()
+ if(perm!=='granted'){show(false);info.textContent='Autorize as notificações nas configurações do navegador.';return}
+ let sub=await reg.pushManager.getSubscription()
+ if(sub)await sub.unsubscribe()
+ sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})
+ try{await agenda.aviso('add',sub.toJSON())}catch(err){await sub.unsubscribe();throw err}
+ show(true)
+ }
+ }catch{info.textContent='Não foi possível atualizar os avisos. Verifique a conexão e tente novamente.'}
+ finally{button.disabled=false}
+ }
+}
+iniciarAvisos()
 </script></body></html>
